@@ -25,6 +25,10 @@ def enc(data):
             v, r = divmod(v, B); o.append(A[r])
     return o.decode()
 
+# The player below is what ends up hidden in the emoji. The ctypes block only plays the soundtrack:
+# it loads Apple's AVFoundation framework (built into macOS) and calls AVAudioPlayer through the
+# Objective-C runtime, so no third-party packages are needed. Each video frame is picked from the
+# player's currentTime, keeping picture and sound in sync. Off macOS it falls back to ffplay/mpv.
 player = f"""
 import lzma,os,sys,time,shutil,tempfile,subprocess as P
 A=bytes(c for c in range(1,128)if c not in(10,13,39,92));R={{c:i for i,c in enumerate(A)}}
